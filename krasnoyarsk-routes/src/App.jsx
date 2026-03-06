@@ -38,9 +38,8 @@ function App() {
   const [isBriefingAccepted, setIsBriefingAccepted] = useState(false)
   const [chapterCompleted, setChapterCompleted] = useState(false)
   const [chapterReward, setChapterReward] = useState(null)
-
-    const posterCandidates = [
-    '/images/kvest - krasnoyarsk - v2.png'
+  const posterCandidates = [
+    '/images/kvest-krasnoyarsk-v2.png',
     '/images/kvest-krasnoyarsk.jpg',
     '/images/kvest-krasnoyarsk.png',
     '/images/kvest-krasnoyarsk.jpeg',
@@ -366,3 +365,7 @@ function App() {
 }
 
 export default App
+
+
+
+
