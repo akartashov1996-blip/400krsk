@@ -40,7 +40,7 @@ function App() {
   const [chapterReward, setChapterReward] = useState(null)
 
     const posterCandidates = [
-        '/images/   kvest - krasnoyarsk - v2.png'
+    '/images/kvest - krasnoyarsk - v2.png'
     '/images/kvest-krasnoyarsk.jpg',
     '/images/kvest-krasnoyarsk.png',
     '/images/kvest-krasnoyarsk.jpeg',
