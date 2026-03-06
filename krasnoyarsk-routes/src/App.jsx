@@ -38,6 +38,7 @@ function App() {
   const [isBriefingAccepted, setIsBriefingAccepted] = useState(false)
   const [chapterCompleted, setChapterCompleted] = useState(false)
   const [chapterReward, setChapterReward] = useState(null)
+
   const posterCandidates = [
     '/images/kvest-krasnoyarsk.jpg',
     '/images/kvest-krasnoyarsk.png',
@@ -218,7 +219,7 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${!isBriefingAccepted ? 'intro-mode' : ''}`}>
       {isBriefingAccepted && (
         <header className="hero">
           <p className="eyebrow">Код Красноярска: 400 лет истории</p>
@@ -244,7 +245,9 @@ function App() {
             onError={() => setPosterIndex((prev) => (prev < posterCandidates.length - 1 ? prev + 1 : prev))}
           />
           <div className="poster-overlay">
-            <button className="poster-hotspot" aria-label="Начать квест" onClick={() => setIsBriefingAccepted(true)} />
+            <button className="poster-cta" onClick={() => setIsBriefingAccepted(true)}>
+              Начать квест
+            </button>
           </div>
         </section>
       ) : !selectedRoute ? (
