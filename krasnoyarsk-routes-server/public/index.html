@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Routes Admin</title>
+    <style>
+      :root {
+        --bg: #0f141e;
+        --panel: #171f2d;
+        --text: #e8edf7;
+        --muted: #9aa8c5;
+        --accent: #e07a2d;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 20% 10%, rgba(224, 122, 45, 0.2), transparent 35%),
+          radial-gradient(circle at 80% 0%, rgba(42, 88, 186, 0.2), transparent 35%),
+          var(--bg);
+      }
+      .wrap {
+        width: min(1100px, 100%);
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+      h1 { margin: 0 0 10px; }
+      p { color: var(--muted); margin: 6px 0; }
+      label { display: block; margin-bottom: 6px; }
+      input, textarea, button {
+        font: inherit;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      input, textarea {
+        width: 100%;
+        background: #0f1725;
+        color: var(--text);
+        padding: 10px;
+      }
+      textarea {
+        min-height: 420px;
+        resize: vertical;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      button {
+        background: linear-gradient(135deg, #a74d19, var(--accent));
+        color: white;
+        padding: 10px 14px;
+        cursor: pointer;
+      }
+      .ghost {
+        background: #23314a;
+      }
+      #status {
+        min-height: 24px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1>Routes Admin</h1>
+        <p>Редактирование сезонов и маршрутов в JSON. Изменения сохраняются сразу в backend.</p>
+      </div>
+
+      <div class="card">
+        <label for="token">Admin token</label>
+        <input id="token" placeholder="Введите ADMIN_TOKEN" />
+      </div>
+
+      <div class="card">
+        <label for="json">routes.json</label>
+        <textarea id="json"></textarea>
+        <div class="actions">
+          <button id="load">Загрузить</button>
+          <button id="save">Сохранить</button>
+          <button id="format" class="ghost">Форматировать</button>
+        </div>
+        <div id="status"></div>
+      </div>
+    </div>
+
+    <script>
+      const tokenInput = document.getElementById('token')
+      const jsonEl = document.getElementById('json')
+      const statusEl = document.getElementById('status')
+
+      const setStatus = (text, isError = false) => {
+        statusEl.textContent = text
+        statusEl.style.color = isError ? '#ff8f8f' : '#b7ffc9'
+      }
+
+      const api = async (method, body) => {
+        const token = tokenInput.value.trim()
+        const response = await fetch(`/admin/routes?token=${encodeURIComponent(token)}`, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: body ? JSON.stringify(body) : undefined,
+        })
+        if (!response.ok) throw new Error(await response.text())
+        return response.json()
+      }
+
+      document.getElementById('load').onclick = async () => {
+        try {
+          const data = await api('GET')
+          jsonEl.value = JSON.stringify(data, null, 2)
+          setStatus('Данные маршрутов загружены.')
+        } catch (error) {
+          setStatus(`Ошибка загрузки: ${error.message}`, true)
+        }
+      }
+
+      document.getElementById('save').onclick = async () => {
+        try {
+          const parsed = JSON.parse(jsonEl.value)
+          await api('POST', parsed)
+          setStatus('Маршруты сохранены.')
+        } catch (error) {
+          setStatus(`Ошибка сохранения: ${error.message}`, true)
+        }
+      }
+
+      document.getElementById('format').onclick = () => {
+        try {
+          jsonEl.value = JSON.stringify(JSON.parse(jsonEl.value), null, 2)
+          setStatus('JSON отформатирован.')
+        } catch (error) {
+          setStatus(`Ошибка форматирования: ${error.message}`, true)
+        }
+      }
+    </script>
+  </body>
+</html>

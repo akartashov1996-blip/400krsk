@@ -128,6 +128,15 @@ body {
   font-weight: 700;
 }
 
+.loading-banner {
+  margin-top: 0.8rem;
+  border: 1px solid rgba(30, 64, 175, 0.3);
+  border-radius: 14px;
+  background: rgba(219, 234, 254, 0.7);
+  padding: 0.7rem 0.85rem;
+  font-weight: 700;
+}
+
 .routes-grid,
 .route-page {
   margin-top: 0.9rem;
@@ -140,6 +149,12 @@ body {
   margin-top: 0.9rem;
   display: grid;
   gap: 0.7rem;
+}
+
+.role-grid {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
 }
 
 .route-card {
@@ -301,6 +316,22 @@ body {
   color: var(--tg-hint);
 }
 
+.task-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+}
+
+.task-upload input[type='file'] {
+  width: 100%;
+}
+
+.task-geo {
+  display: grid;
+  gap: 0.35rem;
+}
+
 .reward {
   color: var(--green);
   font-weight: 700;
@@ -351,6 +382,11 @@ body {
   background: rgba(255, 255, 255, 0.8);
   border: 1px solid var(--line);
   color: var(--tg-text);
+}
+
+.ghost.small {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.85rem;
 }
 
 .poster-screen {

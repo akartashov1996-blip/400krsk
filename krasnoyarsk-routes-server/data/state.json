@@ -1,0 +1,86 @@
+{
+  "players": {
+    "webapp-guest": {
+      "id": "webapp-guest",
+      "username": "guest",
+      "xp": 0,
+      "coins": 0,
+      "badges": [],
+      "role": "researcher",
+      "artifacts": [],
+      "finishedRoutes": [],
+      "routeProgress": {
+        "foundation-1628": {
+          "completedStopIds": [],
+          "lastSessionId": "RgVgQvfnwT"
+        }
+      },
+      "activeRouteId": "foundation-1628",
+      "activeSessionId": "RgVgQvfnwT",
+      "createdAt": "2026-03-14T06:15:26.443Z",
+      "updatedAt": "2026-03-14T06:15:51.649Z"
+    }
+  },
+  "sessions": {
+    "G5xG3mEowp": {
+      "id": "G5xG3mEowp",
+      "routeId": "foundation-1628",
+      "user": "webapp-guest",
+      "username": "guest",
+      "completedStopIds": [],
+      "taskAttempts": {},
+      "finished": false,
+      "startedAt": "2026-03-14T06:15:38.494Z",
+      "updatedAt": "2026-03-14T06:15:38.494Z"
+    },
+    "RgVgQvfnwT": {
+      "id": "RgVgQvfnwT",
+      "routeId": "foundation-1628",
+      "user": "webapp-guest",
+      "username": "guest",
+      "completedStopIds": [],
+      "taskAttempts": {
+        "ostrog-foundation": [
+          {
+            "at": "2026-03-14T06:15:59.082Z",
+            "accepted": false,
+            "reason": "Нужно ввести ответ на вопрос."
+          }
+        ]
+      },
+      "finished": false,
+      "startedAt": "2026-03-14T06:15:51.647Z",
+      "updatedAt": "2026-03-14T06:15:59.083Z"
+    }
+  },
+  "analytics": {
+    "events": [
+      {
+        "type": "route_started",
+        "userId": "webapp-guest",
+        "routeId": "foundation-1628",
+        "sessionId": "G5xG3mEowp",
+        "id": "1773468938498-cqj848",
+        "at": "2026-03-14T06:15:38.498Z"
+      },
+      {
+        "type": "route_started",
+        "userId": "webapp-guest",
+        "routeId": "foundation-1628",
+        "sessionId": "RgVgQvfnwT",
+        "id": "1773468951651-rtl9x8",
+        "at": "2026-03-14T06:15:51.651Z"
+      },
+      {
+        "type": "task_rejected",
+        "userId": "webapp-guest",
+        "routeId": "foundation-1628",
+        "stopId": "ostrog-foundation",
+        "accepted": false,
+        "reason": "Нужно ввести ответ на вопрос.",
+        "id": "1773468959080-hp2bdf",
+        "at": "2026-03-14T06:15:59.080Z"
+      }
+    ]
+  }
+}

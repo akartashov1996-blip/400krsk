@@ -1,0 +1,170 @@
+{
+  "season": {
+    "id": "season-400",
+    "title": "400 лет Красноярска",
+    "description": "Сюжетная городская игра по эпохам Красноярска."
+  },
+  "routes": [
+    {
+      "id": "foundation-1628",
+      "chapter": 1,
+      "era": "Основание города (1628)",
+      "title": "Основание Красноярска",
+      "tagline": "Первая глава хроники: от острога к будущему большому городу",
+      "durationMinutes": 75,
+      "distanceKm": 3.6,
+      "difficulty": "Легкий",
+      "rolesAllowed": ["researcher", "archivist", "artifact-hunter", "gastro-scout"],
+      "reward": {
+        "summary": "Бейдж «Первопроходец», +100 XP и +20 coins",
+        "xp": 100,
+        "coins": 20,
+        "badge": "Первопроходец",
+        "artifact": "fragment-1628",
+        "nextRouteId": "trade-center"
+      },
+      "description": "В 1628 году на берегу Енисея появился острог. Пройдите 5 точек и восстановите первые фрагменты хроники Красноярска.",
+      "opening": "1628 год. На берегу Енисея появляется небольшая крепость. Она должна защищать границы и стать опорным пунктом в Сибири.",
+      "stops": [
+        {
+          "id": "ostrog-foundation",
+          "name": "Основание крепости",
+          "order": 1,
+          "coordinates": { "lat": 56.01369, "lng": 92.87058 },
+          "story": "Красноярск был основан как острог - деревянная крепость.",
+          "task": {
+            "type": "quiz",
+            "prompt": "Что означает слово «острог»?",
+            "options": ["каменный замок", "деревянная крепость", "торговый город", "порт"],
+            "expectedAnswer": "деревянная крепость"
+          },
+          "reward": { "xp": 20, "coins": 3 }
+        },
+        {
+          "id": "first-residents",
+          "name": "Первые жители",
+          "order": 2,
+          "coordinates": { "lat": 56.01532, "lng": 92.8529 },
+          "story": "В первые годы здесь жили казаки, служилые люди и переселенцы.",
+          "task": {
+            "type": "qr",
+            "prompt": "Сканируйте QR на историческом стенде.",
+            "expectedQr": "KRSK-1628-RESIDENTS"
+          },
+          "reward": { "xp": 20, "coins": 3 }
+        },
+        {
+          "id": "enisey-photo",
+          "name": "Енисей",
+          "order": 3,
+          "coordinates": { "lat": 56.01254, "lng": 92.89733 },
+          "story": "Енисей стал главным путем жизни города.",
+          "task": {
+            "type": "photo",
+            "prompt": "Сделай фото Енисея и прикрепи в задание.",
+            "required": true
+          },
+          "reward": { "xp": 20, "coins": 3 }
+        },
+        {
+          "id": "trade-paths",
+          "name": "Торговые пути",
+          "order": 4,
+          "coordinates": { "lat": 56.01033, "lng": 92.87908 },
+          "story": "Красноярск стал важным пунктом на пути через Сибирь.",
+          "task": {
+            "type": "geo",
+            "prompt": "Подтверди, что ты на точке (геопозиция).",
+            "maxDistanceMeters": 250
+          },
+          "reward": { "xp": 20, "coins": 3 }
+        },
+        {
+          "id": "chapter-finale",
+          "name": "Фрагмент хроники",
+          "order": 5,
+          "coordinates": { "lat": 56.00746, "lng": 92.87127 },
+          "story": "Финальная точка главы. Хроника открывает следующую эпоху.",
+          "task": {
+            "type": "timed",
+            "prompt": "Финал: закончи главу не быстрее чем за 3 минуты с начала маршрута.",
+            "minElapsedSeconds": 180
+          },
+          "reward": { "xp": 20, "coins": 3 }
+        }
+      ]
+    },
+    {
+      "id": "trade-center",
+      "chapter": 2,
+      "unlockAfterRouteId": "foundation-1628",
+      "era": "Сибирский торговый центр",
+      "title": "Сибирский торговый центр",
+      "tagline": "Маршрут про купцов, ярмарки и торговые артерии города",
+      "durationMinutes": 90,
+      "distanceKm": 4.1,
+      "difficulty": "Средний",
+      "reward": {
+        "summary": "Новая часть хроники, +140 XP, +30 coins",
+        "xp": 140,
+        "coins": 30,
+        "badge": "Торговый следопыт",
+        "artifact": "fragment-trade"
+      },
+      "description": "Следующая глава истории Красноярска.",
+      "opening": "Город превращается в торговый узел, где сходятся пути и судьбы.",
+      "stops": [
+        {
+          "id": "market-code",
+          "name": "Старая торговая площадь",
+          "order": 1,
+          "coordinates": { "lat": 56.0098, "lng": 92.87045 },
+          "story": "Здесь проходили ярмарки и заключались сделки.",
+          "task": {
+            "type": "question",
+            "prompt": "Как называли крупную торговую ярмарку того времени?",
+            "expectedAnswer": "ярмарка"
+          },
+          "reward": { "xp": 35, "coins": 5 }
+        },
+        {
+          "id": "merchant-qr",
+          "name": "Дом купца",
+          "order": 2,
+          "coordinates": { "lat": 56.00865, "lng": 92.89511 },
+          "story": "Купеческие дома формировали облик центра.",
+          "task": {
+            "type": "qr",
+            "prompt": "Отсканируй QR-код у таблички дома купца.",
+            "expectedQr": "KRSK-TRADE-MERCHANT"
+          },
+          "reward": { "xp": 35, "coins": 5 }
+        },
+        {
+          "id": "trade-audio",
+          "name": "Речной вокзал",
+          "order": 3,
+          "coordinates": { "lat": 56.01254, "lng": 92.89733 },
+          "story": "По реке шел основной поток товаров.",
+          "task": {
+            "type": "audio",
+            "prompt": "Запиши аудио-заметку (до 15 секунд) голосом проводника."
+          },
+          "reward": { "xp": 35, "coins": 5 }
+        },
+        {
+          "id": "trade-finale",
+          "name": "Финал торговой главы",
+          "order": 4,
+          "coordinates": { "lat": 56.01033, "lng": 92.87908 },
+          "story": "Последний шаг торговой эпохи.",
+          "task": {
+            "type": "final",
+            "prompt": "Подтверди завершение второй главы."
+          },
+          "reward": { "xp": 35, "coins": 5 }
+        }
+      ]
+    }
+  ]
+}

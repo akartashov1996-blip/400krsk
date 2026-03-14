@@ -1,47 +1,45 @@
-﻿# Telegram-квест: туристические маршруты Красноярска
+# Krasnoyarsk Routes Server
 
-Серверное приложение для Telegram-бота с игровыми маршрутами по Красноярску.
+Backend for the Telegram Mini App and Telegram bot.
 
-## Что реализовано
+## Core Modules
 
-- Выбор маршрутов через Telegram.
-- Прохождение точек с заданиями.
-- Проверка ответов и подтверждение выполнения.
-- Начисление XP за точки и финальные награды.
-- Профиль игрока с прогрессом и бейджами.
-- REST API для маршрутов и сессий.
+- `src/index.js` - API routes and orchestration.
+- `src/game-engine.js` - task validation and analytics aggregation.
+- `src/storage.js` - persistent state store (`data/state.json`).
+- `src/routes-repository.js` - routes CMS source (`data/routes.json`).
+- `src/telegram-bot.js` - bot flow integrated with persistent progression.
+- `public/index.html` - lightweight JSON routes admin UI.
 
-## Запуск
+## API Surface
 
-1. Создайте Telegram-бота через [@BotFather](https://t.me/BotFather) и получите токен.
-2. В PowerShell задайте переменную окружения:
+- `GET /health`
+- `GET /config`
+- `GET /players/:userId`
+- `POST /players/:userId/role`
+- `GET /routes?user=:userId`
+- `GET /routes/:id?user=:userId`
+- `POST /sessions`
+- `POST /sessions/:sessionId/checkin`
+- `POST /media/upload`
+- `GET /leaderboard`
+- `GET /analytics/summary` (admin token required)
+- `GET /admin/routes` (admin token required)
+- `POST /admin/routes` (admin token required)
+
+## Local Run
 
 ```powershell
-$env:TELEGRAM_BOT_TOKEN="ваш_токен"
-```
-
-3. Установите зависимости и запустите сервер:
-
-```powershell
+cd C:\Users\akart\Desktop\400krsk\krasnoyarsk-routes-server
+Copy-Item .env.example .env
 npm install
 npm run dev
 ```
 
-Сервер поднимется на `http://localhost:4000`.
-Telegram-бот стартует автоматически, если задан `TELEGRAM_BOT_TOKEN`.
+## Admin
 
-## Команды в боте
+Open:
 
-- `/start` - запуск и главное меню
-- `/help` - справка
-- `Маршруты` - выбор квест-маршрута
-- `Текущая точка` - продолжить прохождение
-- `Мой профиль` - XP и награды
+- `http://localhost:4000/admin`
 
-## REST API
-
-- `GET /health`
-- `GET /routes`
-- `GET /routes/:id`
-- `POST /sessions`
-- `POST /sessions/:sessionId/checkin`
+Use `ADMIN_TOKEN` from env to load/save `routes.json`.
